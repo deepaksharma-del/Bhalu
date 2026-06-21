@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Bhalu ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    min-height:100vh;
+    overflow:hidden;
+    background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffd1ff,#c2e9fb);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    width:90%;
+    max-width:550px;
+    background:rgba(255,255,255,0.95);
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    z-index:2;
+}
+
+h1{
+    color:#ff3366;
+    margin-bottom:20px;
+}
+
+h2{
+    color:#ff3366;
+    margin-bottom:15px;
+}
+
+p{
+    margin-bottom:15px;
+}
+
+button{
+    border:none;
+    padding:14px 25px;
+    border-radius:30px;
+    cursor:pointer;
+    margin:8px;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.yes{
+    background:#ff3366;
+    color:white;
+}
+
+.no{
+    background:#ddd;
+    position:relative;
+}
+
+.option{
+    display:block;
+    width:100%;
+    background:#ffb3c6;
+    margin:10px 0;
+}
+
+.option:hover,
+.yes:hover{
+    transform:scale(1.05);
+}
+
+.hidden{
+    display:none;
+}
+
+.heart{
+    position:fixed;
+    color:#ff4d6d;
+    animation:float 8s linear infinite;
+    font-size:24px;
+    pointer-events:none;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+.final-heart{
+    font-size:50px;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.2);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<!-- Page 1 -->
+<div id="page1">
+    <h1>❤️ Bhalu ❤️</h1>
+    <h2>Will You Go On A Date With Me?</h2>
+
+    <button class="yes" onclick="startDate()">Yes 😍</button>
+    <button class="no" id="noBtn">No 😢</button>
+</div>
+
+<!-- Page 2 -->
+<div id="page2" class="hidden">
+    <h2>💕 What Kind Of Date Do You Want?</h2>
+
+    <button class="option" onclick="saveDateType('Cozy Coffee Date ☕')">☕ Cozy Coffee Date</button>
+    <button class="option" onclick="saveDateType('Movie Date 🎬')">🎬 Movie Date</button>
+    <button class="option" onclick="saveDateType('Long Drive 🚗')">🚗 Long Drive</button>
+    <button class="option" onclick="saveDateType('Sunset Date 🌅')">🌅 Sunset Date</button>
+    <button class="option" onclick="saveDateType('Fancy Dinner 🍽️')">🍽️ Fancy Dinner</button>
+    <button class="option" onclick="saveDateType('Surprise Me 🎁')">🎁 Surprise Me</button>
+</div>
+
+<!-- Page 3 -->
+<div id="page3" class="hidden">
+    <h2>📍 Where Should We Go?</h2>
+
+    <button class="option" onclick="savePlace('Cafe ☕')">Cafe ☕</button>
+    <button class="option" onclick="savePlace('Mall 🛍️')">Mall 🛍️</button>
+    <button class="option" onclick="savePlace('Movie Theatre 🎬')">Movie Theatre 🎬</button>
+    <button class="option" onclick="savePlace('Rooftop Restaurant 🌃')">Rooftop Restaurant 🌃</button>
+    <button class="option" onclick="savePlace('Anywhere With You ❤️')">Anywhere With You ❤️</button>
+</div>
+
+<!-- Page 4 -->
+<div id="page4" class="hidden">
+    <h2>🍕 What Should We Eat?</h2>
+
+    <button class="option" onclick="saveFood('Pizza 🍕')">Pizza 🍕</button>
+    <button class="option" onclick="saveFood('Burger 🍔')">Burger 🍔</button>
+    <button class="option" onclick="saveFood('Momos 🥟')">Momos 🥟</button>
+    <button class="option" onclick="saveFood('Pasta 🍝')">Pasta 🍝</button>
+    <button class="option" onclick="saveFood('Ice Cream 🍦')">Ice Cream 🍦</button>
+    <button class="option" onclick="saveFood('Your Choice ❤️')">Your Choice ❤️</button>
+</div>
+
+<!-- Page 5 -->
+<div id="page5" class="hidden">
+    <h2>🎵 Which Vibe?</h2>
+
+    <button class="option" onclick="saveVibe('Romantic ❤️')">Romantic ❤️</button>
+    <button class="option" onclick="saveVibe('Fun 😜')">Fun 😜</button>
+    <button class="option" onclick="saveVibe('Adventure 🚗')">Adventure 🚗</button>
+    <button class="option" onclick="saveVibe('Surprise 🎁')">Surprise 🎁</button>
+</div>
+
+<!-- Page 6 -->
+<div id="page6" class="hidden">
+    <h2>📅 When Are You Free?</h2>
+
+    <button class="option" onclick="saveDay('Friday')">Friday</button>
+    <button class="option" onclick="saveDay('Saturday')">Saturday</button>
+    <button class="option" onclick="saveDay('Sunday')">Sunday</button>
+    <button class="option" onclick="saveDay('Whenever You Say ❤️')">Whenever You Say ❤️</button>
+</div>
+
+<!-- Final -->
+<div id="page7" class="hidden">
+    <div class="final-heart">❤️</div>
+
+    <h1>🎉 Yay Bhalu Said YES! 🎉</h1>
+
+    <p id="summary"></p>
+
+    <h2>
+        Thank You Bhalu ❤️<br>
+        Now It's My Responsibility To Make It Special
+    </h2>
+
+    <p>📸 Screenshot this and send it to me ❤️</p>
+</div>
+
+</div>
+
+<script>
+
+let dateType="";
+let place="";
+let food="";
+let vibe="";
+let day="";
+
+function showPage(id){
+
+    for(let i=1;i<=7;i++){
+        document.getElementById("page"+i).classList.add("hidden");
+    }
+
+    document.getElementById(id).classList.remove("hidden");
+}
+
+function startDate(){
+
+    const music=document.getElementById("bgMusic");
+    music.play().catch(()=>{});
+
+    showPage("page2");
+}
+
+function saveDateType(value){
+    dateType=value;
+    showPage("page3");
+}
+
+function savePlace(value){
+    place=value;
+    showPage("page4");
+}
+
+function saveFood(value){
+    food=value;
+    showPage("page5");
+}
+
+function saveVibe(value){
+    vibe=value;
+    showPage("page6");
+}
+
+function saveDay(value){
+
+    day=value;
+
+    document.getElementById("summary").innerHTML=
+    `
+    ❤️ Date Type: <b>${dateType}</b><br><br>
+    📍 Place: <b>${place}</b><br><br>
+    🍕 Food: <b>${food}</b><br><br>
+    🎵 Vibe: <b>${vibe}</b><br><br>
+    📅 Day: <b>${day}</b>
+    `;
+
+    showPage("page7");
+}
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+    const x=(Math.random()*300)-150;
+    const y=(Math.random()*150)-75;
+
+    noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
